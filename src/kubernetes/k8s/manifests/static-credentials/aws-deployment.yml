@@ -1,3 +1,4 @@
+# retrigger after CWM #3715
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -7,7 +8,7 @@ metadata:
     app: nymeria
     cloud: aws
 spec:
-  replicas: 1
+  replicas: 3
   selector:
     matchLabels:
       app: nymeria
@@ -28,12 +29,12 @@ spec:
           resources:
             limits:
               memory: "512Mi"
-              cpu: "500m"
-              ephemeral-storage: 1Gi
+              cpu: "2000m"
+              ephemeral-storage: 10Gi
             requests:
               memory: "256Mi"
-              cpu: "250m"
-              ephemeral-storage: 1Gi
+              cpu: "1000m"
+              ephemeral-storage: 10Gi
           env:
             - name: NYMERIA_S3_BUCKET
               value: ${nymeria_s3_bucket}

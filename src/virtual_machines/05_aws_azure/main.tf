@@ -120,7 +120,7 @@ data "aws_ssm_parameter" "amazon_linux_ami" {
 
 resource "aws_instance" "cross_cloud" {
   ami                         = data.aws_ssm_parameter.amazon_linux_ami.value
-  instance_type               = "t3.micro"
+  instance_type               = "t3.xlarge"
   iam_instance_profile        = aws_iam_instance_profile.cross_cloud.name
   subnet_id                   = aws_subnet.a.id
   associate_public_ip_address = true
